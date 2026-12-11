@@ -218,6 +218,8 @@ Calling `connect()` on every `onResume()` is safe: the SDK skips a `connect()` t
 
 This applies to Jetpack Compose apps as well: put the call in the `onResume()` of the `ComponentActivity` that calls `setContent { }`, not inside a composable.
 
+> **Multi-process apps:** `getInstance` may be called from `Application.onCreate` in every process. In isolated processes (for example the WebView zygote) the SDK returns an instance that does nothing and logs a warning under the tag `TenjinSDK`. Only the main process sends data, so initialize and call `connect()` from the main process only.
+
 ### Kotlin (Launcher Activity)
 
 ```kotlin
@@ -342,6 +344,7 @@ A 202 is **not** success: the request was received and dropped.
 
 - **`Connect deduped by persisted timestamp`** (tag `TenjinSDK`): a `connect()` within 30 seconds of the last successful one is skipped and sends nothing. The timestamp is stored on the device, so it survives an app restart. Wait 30 seconds before relaunching, or clear the app's data (`adb shell pm clear <applicationId>`).
 - **`Dropping duplicate connect call`**: another `connect()` is already in flight. Harmless.
+- **`Tenjin is disabled in this process`** (tag `TenjinSDK`): the SDK was created in an isolated process or before storage was available, so it does nothing in that process. Initialize the SDK in the main process.
 - **Nothing under either tag**: `connect()` is not being reached. Check that it is in the launcher Activity's `onResume()` and that the Activity is the one that actually starts.
 
 ### In the Dashboard
@@ -725,6 +728,7 @@ When integrating Tenjin into an Android project, verify these items:
 | Hardcoding `googleplay` for Amazon builds | Revenue validation will fail | Set `TENJIN_APP_STORE` to `amazon` for Amazon builds |
 | Sending a subscription on every renewal | Tenjin resolves renewals from the purchase token | Send once per subscription |
 | Missing Gson `TypeToken` keep rules in a minified build | Runtime failures in release builds only | Add the full rule set from Section 3 |
+| Initializing the SDK in every process | Isolated processes (e.g. WebView zygote) get a no-op instance; only the main process sends data | Call `getInstance` and `connect()` from the main process only |
 
 ---
 
