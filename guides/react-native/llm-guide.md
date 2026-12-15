@@ -71,7 +71,7 @@ Follow this two-step approach:
 > - **SKAdNetwork conversion values** — for SKAN attribution on iOS (Section 8)
 > - **GDPR / consent management** — opt-in/out, CMP, Google DMA (Section 9)
 > - **Attribution info & deep links** — LiveOps attribution data, re-engagement deep links (Section 10)
-> - **Ad revenue (ILRD)** — impression-level revenue from ad networks (Section 11, paid feature)
+> - **Ad revenue (ILRD)** — impression-level revenue from ad networks (Section 11)
 > - **User identity & analytics** — customer user IDs, analytics IDs, user profile (Section 12)
 > - **Google Ads conversion measurement (ICM / ODM)** — iOS only, for apps that run Google Ads campaigns (Section 14)
 
@@ -626,8 +626,6 @@ Tenjin.optOutGoogleDMA();
 
 ### Attribution Info (LiveOps Campaigns)
 
-> **Note:** `getAttributionInfo()` is a paid feature. Contact your Tenjin account manager for access.
-
 ```javascript
 Tenjin.getAttributionInfo(
   (info) => {
@@ -659,8 +657,6 @@ On Android, opens that start or recreate the Activity are captured automatically
 ---
 
 ## 11. Impression Level Ad Revenue (ILRD)
-
-> **Note:** ILRD is a paid feature. Contact your Tenjin account manager before implementing.
 
 Pass the impression data from the ad network's callback as a plain object.
 
@@ -967,7 +963,7 @@ All methods are on the default export `Tenjin`.
 | `setCustomerUserId(userId)` | Set custom user identifier |
 | `getCustomerUserId(callback)` | Retrieve stored user ID |
 | `getAnalyticsInstallationId(callback)` | Get persistent local analytics ID |
-| `getAttributionInfo(successCallback, errorCallback)` | Get attribution data (paid feature) |
+| `getAttributionInfo(successCallback, errorCallback)` | Get attribution data |
 | `handleOpenUrl(url)` | Report an app-open deep link |
 | `getUserProfileDictionary(callback)` | Get user metrics as an object |
 | `resetUserProfile()` | Clear all local profile data |

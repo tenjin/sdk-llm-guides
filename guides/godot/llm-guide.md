@@ -62,7 +62,7 @@ Follow this two-step approach:
 > - **SKAdNetwork conversion values** — for SKAN attribution on iOS (Section 8)
 > - **GDPR / consent management** — opt-in/out, CMP, Google DMA (Section 9)
 > - **Attribution info & deep links** — LiveOps attribution data, deferred deep links (Section 10)
-> - **Ad revenue (ILRD)** — impression-level revenue from ad networks (Section 11, paid feature)
+> - **Ad revenue (ILRD)** — impression-level revenue from ad networks (Section 11)
 > - **User identity & analytics** — customer user IDs, analytics IDs, user profile (Section 12)
 
 Only implement the sections the developer requests. Do not add features they didn't ask for.
@@ -450,8 +450,6 @@ Tenjin.opt_out_google_dma()
 
 ### Attribution Info (LiveOps Campaigns)
 
-> **Note:** attribution info is a paid feature. Contact your Tenjin account manager for access.
-
 ```gdscript
 Tenjin.attribution_info_received.connect(func(info: Dictionary) -> void:
 	# Use info here, for example info.get("ad_network", ""), info.get("campaign_id", "")
@@ -486,8 +484,6 @@ Tenjin.connect_sdk_with_deferred_deeplink("myapp://campaign?id=123")
 ---
 
 ## 11. Impression Level Ad Revenue (ILRD)
-
-> **Note:** ILRD is a paid feature. Contact your Tenjin account manager before implementing.
 
 Pass the impression data from the ad network's callback, as a `Dictionary` or a JSON string:
 
@@ -699,7 +695,7 @@ All methods and signals are on the `Tenjin` autoload. Platform-only methods do n
 | `set_customer_user_id(user_id)` | Set custom user identifier |
 | `get_customer_user_id()` | Get the stored user ID |
 | `get_analytics_installation_id()` | Get persistent local analytics ID |
-| `get_attribution_info()` | Request attribution data (paid feature); result via signals |
+| `get_attribution_info()` | Request attribution data; result via signals |
 | `register_deep_link_handler()` | Listen for deferred deep links |
 | `get_user_profile_dictionary()` | Get user metrics as a `Dictionary` |
 | `reset_user_profile()` | Clear all local profile data |

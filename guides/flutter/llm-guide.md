@@ -58,7 +58,7 @@ Follow this two-step approach:
 > - **SKAdNetwork conversion values** — for SKAN attribution on iOS (Section 9)
 > - **GDPR / consent management** — opt-in/out, CMP, Google DMA (Section 10)
 > - **Attribution info & deep links** — LiveOps attribution data, re-engagement deep links (Section 11)
-> - **Ad revenue (ILRD)** — impression-level revenue from ad networks (Section 12, paid feature)
+> - **Ad revenue (ILRD)** — impression-level revenue from ad networks (Section 12)
 > - **User identity & analytics** — customer user IDs, analytics IDs, user profile (Section 13)
 > - **Google Ads conversion measurement (ICM / ODM)** — iOS only, for apps that run Google Ads campaigns (Section 15)
 
@@ -604,8 +604,6 @@ TenjinSDK.instance.optOutGoogleDMA();
 
 ### Attribution Info (LiveOps Campaigns)
 
-> **Note:** `getAttributionInfo()` is a paid feature. Contact your Tenjin account manager for access.
-
 ```dart
 Future<void> readAttribution() async {
   final info = await TenjinSDK.instance.getAttributionInfo();
@@ -634,8 +632,6 @@ On Android, opens that start or recreate the Activity are captured automatically
 ---
 
 ## 12. Impression Level Ad Revenue (ILRD)
-
-> **Note:** ILRD is a paid feature. Contact your Tenjin account manager before implementing.
 
 Every method takes a `Map<String, dynamic>`.
 
@@ -964,7 +960,7 @@ All methods are on `TenjinSDK.instance`.
 | `setCustomerUserId(String)` | Set custom user identifier |
 | `getCustomerUserId()` | Retrieve stored user ID |
 | `getAnalyticsInstallationId()` | Get persistent local analytics ID |
-| `getAttributionInfo()` | Get attribution data (paid feature) |
+| `getAttributionInfo()` | Get attribution data |
 | `handleOpenUrl(String)` | Report an app-open deep link |
 | `getUserProfileDictionary()` | Get user metrics as a map |
 | `resetUserProfile()` | Clear all local profile data |

@@ -67,7 +67,7 @@ Follow this two-step approach:
 > - **Custom events** — track in-app actions like level completions or signups (Section 7)
 > - **SKAdNetwork conversion values** — for SKAN attribution on iOS (Section 8)
 > - **GDPR / consent management** — opt-in/out, CMP, Google DMA (Section 9)
-> - **Ad revenue (ILRD)** — impression-level revenue from ad networks (Section 10, paid feature)
+> - **Ad revenue (ILRD)** — impression-level revenue from ad networks (Section 10)
 > - **User identity, attribution & deep links** — customer user IDs, analytics IDs, user profiles, re-engagement deep links (Section 11)
 > - **Google Ads conversion measurement (ICM / ODM)** — iOS only, for apps that run Google Ads campaigns (Section 13)
 
@@ -511,8 +511,6 @@ await Tenjin.optOutGoogleDMA();
 
 ## 10. Impression Level Ad Revenue (ILRD)
 
-> **Note:** ILRD is a paid feature. Contact your Tenjin account manager before implementing.
-
 ### AppLovin
 
 ```typescript
@@ -612,8 +610,6 @@ Tenjin.getAnalyticsInstallationId().then((result) => {
 ```
 
 ### Attribution Info (LiveOps Campaigns)
-
-> **Note:** This is a paid feature.
 
 ```typescript
 const info = await Tenjin.getAttributionInfo();
@@ -873,7 +869,7 @@ All methods are on the named export `Tenjin` and return a `Promise`.
 | `setCustomerUserId({ userId })` | Set custom user identifier |
 | `getCustomerUserId()` | Retrieve stored user ID |
 | `getAnalyticsInstallationId()` | Get persistent local analytics ID |
-| `getAttributionInfo()` | Get attribution data (paid feature) |
+| `getAttributionInfo()` | Get attribution data |
 | `handleOpenUrl({ url })` | Report an app-open deep link |
 | `getUserProfileDictionary()` | Get user metrics as dictionary |
 | `resetUserProfile()` | Clear all local profile data |
