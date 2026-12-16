@@ -61,7 +61,7 @@ Follow this two-step approach:
 > - **SKAdNetwork conversion values** — for SKAN attribution on iOS (Section 7)
 > - **GDPR / consent management** — opt-in/out, CMP, Google DMA (Section 8)
 > - **Attribution info & deep links** — LiveOps attribution data, re-engagement deep links (Section 9)
-> - **Ad revenue (ILRD)** — impression-level revenue from ad networks (Section 10, paid feature)
+> - **Ad revenue (ILRD)** — impression-level revenue from ad networks (Section 10)
 > - **User identity & analytics** — customer user IDs, user profile data (Section 11)
 > - **Google Ads conversion measurement (ICM / ODM)** — iOS only, for apps that run Google Ads campaigns (Section 13)
 
@@ -511,8 +511,6 @@ instance.OptOutGoogleDMA();
 
 ### Attribution Info (LiveOps Campaigns)
 
-> **Note:** This is a paid feature. Contact your Tenjin account manager for access.
-
 ```csharp
 using System.Collections.Generic;
 
@@ -552,8 +550,6 @@ Application.deepLinkActivated += (url) => instance.HandleOpenUrl(url);
 ---
 
 ## 10. Impression Level Ad Revenue (ILRD)
-
-> **Note:** ILRD is a paid feature. Contact your Tenjin account manager before implementing.
 
 Call the subscribe method for your mediation once at startup. Each network also has a `...ImpressionFromJSON(json)` method if you build the payload yourself.
 
@@ -837,8 +833,8 @@ When integrating Tenjin into a Unity project, verify these items:
 
 | Method | Purpose |
 |--------|---------|
-| `GetAttributionInfo(Tenjin.AttributionInfoDelegate)` | Attribution data (paid feature) |
-| `GetDeeplink(Tenjin.DeferredDeeplinkDelegate)` | Deferred deep link data (paid feature) |
+| `GetAttributionInfo(Tenjin.AttributionInfoDelegate)` | Attribution data |
+| `GetDeeplink(Tenjin.DeferredDeeplinkDelegate)` | Deferred deep link data |
 | `HandleOpenUrl(string)` | Report an app-open deep link |
 
 ### Ad Revenue (ILRD)

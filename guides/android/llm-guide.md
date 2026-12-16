@@ -66,7 +66,7 @@ Follow this two-step approach:
 > - **Custom events** — track in-app actions like level completions or signups (Section 6)
 > - **GDPR / consent management** — opt-in/out, CMP, Google DMA (Section 7)
 > - **Deep linking** — deferred deep links and app-open deep links (Section 8)
-> - **Ad revenue (ILRD)** — impression-level revenue from ad networks (Section 9, paid feature)
+> - **Ad revenue (ILRD)** — impression-level revenue from ad networks (Section 9)
 > - **User identity & analytics** — customer user IDs, user profile data (Section 10)
 
 Only implement the sections the developer requests. Do not add features they didn't ask for.
@@ -512,8 +512,6 @@ instance.optOutGoogleDMA();
 
 ### Deferred Deep Link
 
-> **Note:** Deferred deep links are a paid feature. Contact your Tenjin account manager before implementing.
-
 The callback type is `com.tenjin.android.Callback`:
 
 ```java
@@ -562,8 +560,6 @@ For `onNewIntent` to fire, the Activity must be declared with `android:launchMod
 ---
 
 ## 9. Impression Level Ad Revenue (ILRD)
-
-> **Note:** ILRD is a paid feature. Contact your Tenjin account manager before implementing.
 
 Specific methods are provided for various mediation platforms:
 
@@ -630,8 +626,6 @@ String analyticsId = instance.getAnalyticsInstallationId();
 ```
 
 ### Attribution Info (LiveOps Campaigns)
-
-> **Note:** This is a paid feature.
 
 ```java
 import com.tenjin.android.AttributionInfoCallback;
@@ -760,7 +754,7 @@ All methods are on `com.tenjin.android.TenjinSDK`.
 | `getDeeplink(Callback)` | Deferred deep link parameters |
 | `handleOpenIntent(Intent)` | Report an app-open deep link from `onNewIntent` |
 | `handleOpenUrl(String)` | Report an app-open deep link from a URL |
-| `getAttributionInfo(AttributionInfoCallback)` | Attribution data (paid feature) |
+| `getAttributionInfo(AttributionInfoCallback)` | Attribution data |
 
 ### Privacy & Consent
 

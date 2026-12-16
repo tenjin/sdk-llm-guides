@@ -64,7 +64,7 @@ Follow this two-step approach:
 > - **SKAdNetwork conversion values** — for SKAN attribution (Section 7)
 > - **GDPR / consent management** — opt-in/out, CMP, Google DMA (Section 8)
 > - **Deep links** — deferred deep links and app-open deep links (Section 9)
-> - **Ad revenue (ILRD)** — impression-level revenue from ad networks (Section 10, paid feature)
+> - **Ad revenue (ILRD)** — impression-level revenue from ad networks (Section 10)
 > - **User identity & analytics** — customer user IDs, user profile data (Section 11)
 > - **Google Ads conversion measurement (ICM / ODM)** — iOS only, for apps that run Google Ads campaigns (Section 13)
 
@@ -624,8 +624,6 @@ In a `UISceneDelegate` app, call it from `scene(_:openURLContexts:)`, `scene(_:c
 
 ## 10. Impression Level Ad Revenue (ILRD)
 
-> **Note:** ILRD is a paid feature. Contact your Tenjin account manager before implementing.
-
 The ILRD methods are visible from Swift (`import TenjinSDK`) with SDK 1.19.1 or newer. They can always be called from Objective-C.
 
 ### AppLovin
@@ -971,7 +969,7 @@ Objective-C selectors of `TenjinSDK`. All are class methods unless marked (insta
 |--------|---------|
 | `registerDeepLinkHandler:` (instance) | Deferred deep link / attribution callback |
 | `handleOpenURL:` | Report an app-open deep link |
-| `getAttributionInfo:` (instance) | Attribution data (paid feature) |
+| `getAttributionInfo:` (instance) | Attribution data |
 
 ### Privacy & Consent
 
